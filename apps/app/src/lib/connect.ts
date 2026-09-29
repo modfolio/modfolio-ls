@@ -7,4 +7,8 @@ export const auth = createAstroAuth({
 	// 보인다. 그래서 명시한다. ⚠ 값은 **앱 상대 경로** — 절대 URL 은 sanitize 된다.
 	logout: { postLogoutRedirect: "/auth/login" },
 	clientId: "ls",
+	// 이 앱은 전부 로그인 뒤다(공개 경로는 SDK 의 `/auth/*` · `/.well-known/` · `/api/webhooks/`
+	// 뿐). `"/"` 는 접두사라 모든 경로를 잠근다 — 의도이므로 allowAllLocked 로 그 경고를 끈다.
+	protectedPaths: ["/"],
+	allowAllLocked: true,
 });

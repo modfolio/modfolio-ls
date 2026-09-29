@@ -4,6 +4,7 @@ import "../styles/typography.css";
 import "../styles/reset.css";
 import "../styles/animations.css";
 import "../styles/utilities.css";
+import { fontPreloads, fontsCssHref } from "../fonts-href";
 
 interface Props {
 	title?: string;
@@ -21,10 +22,10 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 <html lang="ko">
 <head>
-		<!-- v4 type — self-host. @font-face 는 fonts.css(생성물,
-		     modfolio-fonts/scripts/webfont.mjs). 종전 토큰은 Adobe Typekit 얼굴을
-		     이름 짓고 있었다 — kit 없이 이름만 있으면 조용히 시스템 폰트로 떨어진다. -->
-		<link rel="stylesheet" href="/fonts.css" />
+		<!-- v4 type — self-host. @font-face 는 fonts.<hash>.css(생성물, @modfolio/fonts `bun run fonts`).
+		     파일 이름이 내용 해시라 /fonts/* 는 immutable(public/_headers). 첫 화면 얼굴만 preload. -->
+		{fontPreloads.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+		<link rel="stylesheet" href={fontsCssHref} />
 
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,30 +58,6 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 	<style is:global>@layer reset, base, tokens, typography, components, utilities;</style>
 
-	<!-- Adobe Typekit -->
-	<link rel="preconnect" href="https://use.typekit.net" crossorigin />
-	<script is:inline>
-		(function(d) {
-			var config = { kitId: 'fmh4fod', scriptTimeout: 1500, async: true },
-			h=d.documentElement,t=setTimeout(function(){
-				h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";
-			},config.scriptTimeout),tk=d.createElement("script"),f=false,
-			s=d.getElementsByTagName("script")[0],a;
-			h.className+=" wf-loading";
-			tk.src='https://use.typekit.net/'+config.kitId+'.js';
-			tk.async=true;
-			tk.onload=tk.onreadystatechange=function(){
-				a=this.readyState;
-				if(f||a&&a!="complete"&&a!="loaded")return;
-				f=true;clearTimeout(t);
-				try{Typekit.load(config)}catch(e){}
-			};
-			s.parentNode.insertBefore(tk,s)
-		})(document);
-	</script>
-
-	<link rel="stylesheet"
-		href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 </head>
 <body>
 	<a href="#main" class="skip-link">본문으로 건너뛰기</a>

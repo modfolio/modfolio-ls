@@ -1,51 +1,10 @@
 /* ============================================================
-   Typography — CLS Metric Overrides + Font Stacks + Fluid Scale
+   Typography — Font Stacks + Fluid Scale
    ============================================================ */
 
 @layer typography {
-	/* ── CLS Prevention: Fallback metric overrides (Pretendard-optimized) ── */
-
-	@font-face {
-		font-family: "goldenbook-fallback";
-		src:
-			local("Pretendard Variable"), local("Pretendard"), local("Georgia"),
-			local("Noto Serif KR");
-		ascent-override: 95%;
-		descent-override: 25%;
-		line-gap-override: 0%;
-		size-adjust: 105%;
-	}
-
-	@font-face {
-		font-family: "brandon-grotesque-fallback";
-		src: local("Pretendard Variable"), local("Pretendard"), local("Arial");
-		ascent-override: 98%;
-		descent-override: 24%;
-		line-gap-override: 0%;
-		size-adjust: 101%;
-	}
-
-	@font-face {
-		font-family: "neue-haas-unica-fallback";
-		src: local("Pretendard Variable"), local("Pretendard"), local("Arial");
-		ascent-override: 100%;
-		descent-override: 22%;
-		line-gap-override: 0%;
-		size-adjust: 100%;
-	}
-
-	@font-face {
-		font-family: "acumin-pro-fallback";
-		src: local("Pretendard Variable"), local("Pretendard"), local("Arial");
-		ascent-override: 97%;
-		descent-override: 25%;
-		line-gap-override: 0%;
-		size-adjust: 99%;
-	}
-
 	/* ── Font Stacks ──
-	   Typekit fonts first (production), Pretendard as immediate fallback.
-	   When Typekit 404s (e.g. localhost), Pretendard renders instantly. */
+	   Self-hosted faces (fonts.<hash>.css), Freesent for Hangul, Pretendard last. */
 
 	:root {
 		--ls-font-display: "Gambetta", "Freesent", "Pretendard", serif;

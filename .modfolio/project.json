@@ -22,7 +22,7 @@
 		"owner": "modfolio-ecosystem",
 		"policy": ".modfolio/ai-routing.json",
 		"canonicalPolicy": "config/ai-routing.json",
-		"digest": "7f43d966817eda5f59899f7a5d286cb83aee3d44d0c9b586d9ad5eefdb65c3d5",
+		"digest": "0cddfcfdc730b36b3d8d7347322549b55017d6c9d9b313817baefffaa2be0eb0",
 		"digestEncoding": "sha256-json-stringify",
 		"enforcedByManagedExecutor": false
 	},
@@ -44,5 +44,17 @@
 		"writer": "task-workspace",
 		"integration": "repository"
 	},
-	"enrollment": "configured"
+	"enrollment": "configured",
+	"review": {
+		"generatedOutputs": [
+			{
+				"prefix": "apps/landing/public/fonts/",
+				"check": "bun run fonts(소스 폰트가 있는 오너 기계) 뒤 git diff --exit-code 가 0 — 생성물이 원본·배정표와 바이트 일치. 그리고 bun x modfolio-fonts headers apps/<앱>/public --require-immutable --stable-css none 이 exit 0 (/fonts/* 전부 내용 해시)"
+			},
+			{
+				"prefix": "apps/app/public/fonts/",
+				"check": "bun run fonts(소스 폰트가 있는 오너 기계) 뒤 git diff --exit-code 가 0 — 생성물이 원본·배정표와 바이트 일치. 그리고 bun x modfolio-fonts headers apps/<앱>/public --require-immutable --stable-css none 이 exit 0 (/fonts/* 전부 내용 해시)"
+			}
+		]
+	}
 }

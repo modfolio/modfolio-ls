@@ -2,6 +2,8 @@ node_modules
 dist
 .astro
 .wrangler
+# scripts/render-site.ts 출력 — 폰트 페이지 서브셋 입력(재생성물)
+.fonts-site/
 
 *.log
 .env

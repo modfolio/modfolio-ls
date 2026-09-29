@@ -4,12 +4,13 @@
 	"scripts": {
 		"dev": "athsra run modfolio-ls -- astro dev --port 4322",
 		"build": "astro build",
+		"fonts": "modfolio-fonts webfont public B --repo modfolio-ls --extra Gambetta --hash --no-stable-css --module src/fonts-href.ts --headers public/_headers",
 		"preview": "athsra run modfolio-ls -- astro preview",
 		"typecheck": "astro check"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.3.0",
-		"@modfolio/connect-sdk": "^10.13.0",
+		"@modfolio/connect-sdk": "^10.15.0",
 		"astro": "^7.3.1"
 	},
 	"devDependencies": {
