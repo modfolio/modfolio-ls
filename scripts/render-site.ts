@@ -93,9 +93,20 @@ try {
 			exitCode = 2;
 			continue;
 		}
+		// 상태 코드만으로는 «그 페이지가 그려졌다» 와 «서버가 죽었다»(특히 /500)를 못 가른다 —
+		// 렌더된 HTML 문서인지 본다. 아니면 그 글자로 서브셋을 만들 수 없으니 판정 불능.
+		const body = await res.text();
+		const type = res.headers.get("content-type") ?? "";
+		if (!type.includes("text/html") || !/<html[\s>]/i.test(body)) {
+			console.error(
+				`✗ ${route} → ${res.status} 인데 HTML 문서가 아니다(${type || "content-type 없음"}) — 판정 불능`,
+			);
+			exitCode = 2;
+			continue;
+		}
 		const file = join(outDir, route, "index.html");
 		mkdirSync(join(outDir, route), { recursive: true });
-		writeFileSync(file, await res.text());
+		writeFileSync(file, body);
 		console.log(`✓ ${route} → ${relative(process.cwd(), file)}`);
 	}
 } catch (err) {

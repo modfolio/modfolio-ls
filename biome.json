@@ -44,6 +44,7 @@
 			"!**/migrations",
 			"!.claude/harness-feedback",
 			"!**/fonts.css",
+			"!**/fonts-href.ts",
 			"!.claude/harness-state.json",
 			"!**/coverage",
 			"!.claude/gate-receipt.json",
