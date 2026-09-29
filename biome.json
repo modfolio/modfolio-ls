@@ -37,6 +37,7 @@
 			"apps/*/src/**/*.css",
 			"apps/*/*.ts",
 			"apps/*/*.json",
+			"scripts/**/*.ts",
 			"*.json",
 			"!.claude/app-registry.json",
 			"!.claude/payment-approval.json",

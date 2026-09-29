@@ -12,12 +12,20 @@
  * - 포트는 요청값을 믿지 않는다 — preview 가 찍은 주소를 읽는다(형제 세션이 포트를 쥐고 있을 수 있다).
  * - 한 라우트라도 200 이 아니면 exit 2(판정 불능). 빈 입력으로 서브셋을 만들면 글자가 빠진 폰트가 된다.
  */
-import { mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+	mkdirSync,
+	readdirSync,
+	rmSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
 import { join, relative, resolve } from "node:path";
 
 const [appArg, outArg] = process.argv.slice(2);
 if (!appArg || !outArg) {
-	console.error("사용: bun scripts/render-site.ts <앱-디렉터리> <출력-디렉터리>");
+	console.error(
+		"사용: bun scripts/render-site.ts <앱-디렉터리> <출력-디렉터리>",
+	);
 	process.exit(2);
 }
 const appDir = resolve(appArg);
@@ -77,8 +85,11 @@ try {
 	rmSync(outDir, { recursive: true, force: true });
 	for (const route of routes) {
 		const res = await fetch(`${origin}${route}`, { redirect: "manual" });
-		if (res.status !== 200) {
-			console.error(`✗ ${route} → ${res.status} — 판정 불능`);
+		// Astro 의 오류 페이지(src/pages/404.astro · 500.astro)는 그 상태 코드로 온다 — 그것도 방문자가
+		// 보는 HTML 이라 글자를 싣는다. 나머지 라우트는 200 이어야 한다.
+		const expected = route === "/404" ? 404 : route === "/500" ? 500 : 200;
+		if (res.status !== expected) {
+			console.error(`✗ ${route} → ${res.status}(기대 ${expected}) — 판정 불능`);
 			exitCode = 2;
 			continue;
 		}
